@@ -629,6 +629,8 @@ export default function ContactInfo({
 
         .method-label {
           display: block;
+          line-height: 1.45;
+          overflow-wrap: anywhere;
           color: var(--contact-accent);
           font-size: 11px;
           font-weight: 800;

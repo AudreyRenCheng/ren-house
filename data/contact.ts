@@ -16,8 +16,8 @@ type ContactCopy = {
 export const contactCopy: ContactCopy = {
   title: { en: "Contact Me", zh: "联系我" },
   introduction: {
-    en: "Whether you want to talk about music, share something interesting, or simply tell me what is on your mind, you can find me here.",
-    zh: "想聊聊音乐、有趣的作品，或者只是有话想告诉我，都可以从这里找到我。",
+    en: "Whether you'd like to talk about technology, music, creative projects, or just say hello, I'd love to hear from you.",
+    zh: "无论你想聊聊技术、音乐、创意项目，还是单纯打个招呼，我都很乐意收到你的来信。",
   },
   closeLabel: { en: "Close contact panel", zh: "关闭联系面板" },
   copyLabel: { en: "Copy", zh: "复制" },
@@ -43,9 +43,17 @@ export const contactCopy: ContactCopy = {
 
 export const contactMethods: ContactMethod[] = [
   {
+    id: "research-email",
+    type: "email",
+    label: { en: "Technology & Research", zh: "技术与科研" },
+    value: "rencheng@uvic.ca",
+    href: "mailto:rencheng@uvic.ca",
+    copyable: true,
+  },
+  {
     id: "email",
     type: "email",
-    label: { en: "Email:", zh: "邮箱：" },
+    label: { en: "Music & Creative Projects", zh: "音乐与创意项目" },
     value: "renchengmusic@gmail.com",
     href: "mailto:renchengmusic@gmail.com",
     copyable: true,

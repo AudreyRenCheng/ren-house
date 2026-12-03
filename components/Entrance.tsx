@@ -8,7 +8,6 @@ import type { Mode, SiteLanguage } from "@/types";
 
 type EntranceProps = {
   enterMode: (selectedMode: Mode) => void;
-  onQuickMusicEntry: () => void;
   language: SiteLanguage;
 };
 
@@ -64,7 +63,6 @@ function Keychain({
 
 export default function Entrance({
   enterMode,
-  onQuickMusicEntry,
   language,
 }: EntranceProps) {
   const { playUISound } = useSound();
@@ -92,11 +90,6 @@ export default function Entrance({
     }, 240);
   }
 
-  function handleQuickMusicEntry() {
-    playUISound("open");
-    onQuickMusicEntry();
-  }
-
   return (
     <main className="entrance-page">
       <section className="entrance-wall" aria-labelledby="entrance-title">
@@ -115,21 +108,6 @@ export default function Entrance({
             ))}
           </div>
 
-          <button
-            className="quick-music-pass"
-            type="button"
-            onClick={handleQuickMusicEntry}
-          >
-            <span className="pass-note" aria-hidden="true">♪</span>
-            <span className="pass-copy">
-              <small>{text.quickEyebrow}</small>
-              <strong>{text.quickLabel}</strong>
-            </span>
-            <span className="pass-arrow" aria-hidden="true">
-              →
-            </span>
-          </button>
-          <p className="explore-hint">{text.exploreHint}</p>
         </div>
 
         <div className="door-scene" aria-label={text.kicker}>
@@ -357,125 +335,6 @@ export default function Entrance({
           color: #fff7dc;
           font-size: 16px;
           font-weight: 800;
-        }
-
-        .quick-music-pass {
-          position: relative;
-          display: grid;
-          grid-template-columns: 42px minmax(0, 1fr) 26px;
-          align-items: center;
-          column-gap: 12px;
-          width: min(100%, 410px);
-          min-height: 78px;
-          margin-top: 24px;
-          padding: 12px 12px;
-          border: 2px solid rgba(255, 215, 121, 0.7);
-          border-radius: 5px;
-          background:
-            radial-gradient(circle at 1px 1px, rgba(104, 56, 33, 0.08) 1px, transparent 1.5px),
-            linear-gradient(100deg, #fff1bd, #f1c774 72%, #e9ad56);
-          background-size: 6px 6px, auto;
-          color: #642a3b;
-          cursor: pointer;
-          font: inherit;
-          text-align: left;
-          text-shadow: none;
-          box-shadow:
-            0 13px 24px rgba(2, 45, 54, 0.24),
-            inset 0 1px 0 rgba(255, 255, 255, 0.66),
-            inset 0 -4px 0 rgba(139, 74, 35, 0.12);
-          transform: none;
-          transition:
-            transform var(--duration-fast) var(--ease-object),
-            box-shadow var(--duration-fast) var(--ease-object);
-        }
-
-        .quick-music-pass::before,
-        .quick-music-pass::after {
-          content: "";
-          position: absolute;
-          top: 8px;
-          bottom: 8px;
-          width: 1px;
-          background: repeating-linear-gradient(
-            180deg,
-            rgba(100, 42, 59, 0.36) 0 4px,
-            transparent 4px 8px
-          );
-        }
-
-        .quick-music-pass::before {
-          left: 62px;
-        }
-
-        .quick-music-pass::after {
-          right: 38px;
-        }
-
-        .quick-music-pass:hover,
-        .quick-music-pass:focus-visible {
-          transform: translateY(-4px);
-          box-shadow:
-            0 18px 28px rgba(2, 45, 54, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.72),
-            inset 0 -4px 0 rgba(139, 74, 35, 0.12);
-        }
-
-        .quick-music-pass:active {
-          transform: translateY(1px);
-          box-shadow:
-            0 8px 15px rgba(2, 45, 54, 0.2),
-            inset 0 2px 5px rgba(100, 42, 59, 0.12);
-        }
-
-        .pass-note {
-          position: static;
-          display: grid;
-          width: 34px;
-          height: 40px;
-          place-items: center;
-          color: #743449;
-          font-size: 32px;
-          font-weight: 900;
-          line-height: 1;
-          transform: none;
-        }
-
-        .pass-copy {
-          display: flex;
-          min-width: 0;
-          flex-direction: column;
-          justify-content: center;
-        }
-
-        .pass-copy small {
-          color: #0a7077;
-          font-size: 9px;
-          font-weight: 900;
-          letter-spacing: 0.13em;
-          text-transform: uppercase;
-        }
-
-        .pass-copy strong {
-          margin-top: 4px;
-          font-size: clamp(15px, 1.25vw, 19px);
-          line-height: 1.25;
-          overflow-wrap: anywhere;
-        }
-
-        .pass-arrow {
-          position: static;
-          justify-self: center;
-          font-size: 22px;
-          font-weight: 900;
-          transform: none;
-        }
-
-        .explore-hint {
-          margin: 11px 0 0;
-          color: rgba(255, 246, 220, 0.74);
-          font-size: 12px;
-          line-height: 1.5;
         }
 
         .door-scene {
@@ -1923,30 +1782,6 @@ export default function Entrance({
             margin-top: 15px;
             font-size: 14px;
             line-height: 1.58;
-          }
-
-          .quick-music-pass {
-            width: 100%;
-            max-width: 430px;
-            min-height: 64px;
-            margin-top: 19px;
-            grid-template-columns: 34px minmax(0, 1fr) 24px;
-            column-gap: 8px;
-            padding: 9px 10px;
-          }
-
-          .quick-music-pass::before {
-            left: 51px;
-          }
-
-          .quick-music-pass::after {
-            right: 33px;
-          }
-
-          .pass-note {
-            width: 30px;
-            height: 34px;
-            font-size: 27px;
           }
 
           .door-scene {

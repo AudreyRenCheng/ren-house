@@ -136,13 +136,6 @@ function HomeContent() {
     setScreen("map");
   }
 
-  function enterMusicFromEntrance() {
-    setCurrentRoom("room1");
-    setMusicRoomSource("quickEntry");
-    setMusicRoomScrollPosition(null);
-    setScreen("musicRoom");
-  }
-
   function enterMusicRoom(roomId: RoomId) {
     setCurrentRoom(roomId);
     setMusicRoomSource("roomDoor");
@@ -242,7 +235,6 @@ function HomeContent() {
       <>
         <Entrance
           enterMode={enterMode}
-          onQuickMusicEntry={enterMusicFromEntrance}
           language={language}
         />
 
